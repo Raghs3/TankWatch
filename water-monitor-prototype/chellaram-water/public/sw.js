@@ -1,6 +1,6 @@
 // Minimal service worker: caches the app shell and shows offline.html when a page load fails.
 // Bump CACHE when shipping changes so old caches are dropped.
-const CACHE = 'chellaram-aqua-v1';
+const CACHE = 'chellaram-aqua-v2';
 const SHELL = ['/', '/offline.html', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
