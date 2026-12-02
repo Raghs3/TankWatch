@@ -1,7 +1,8 @@
 // Minimal service worker: caches the app shell and shows offline.html when a page load fails.
 // Bump CACHE when shipping changes so old caches are dropped.
-const CACHE = 'chellaram-aqua-v2';
-const SHELL = ['/', '/offline.html', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE = 'chellaram-aqua-v3';
+// Filled in at build time by scripts/inject-precache.js (all built JS, fonts, icons, pages).
+const SHELL = /*PRECACHE*/[];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -22,7 +23,7 @@ self.addEventListener('fetch', (e) => {
   // Page loads: network first, fall back to cached shell, then the offline page.
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).catch(() => caches.match('/').then((r) => r || caches.match('/offline.html')))
+      fetch(req).catch(() => caches.match('/', { ignoreSearch: true }).then((r) => r || caches.match('/offline.html')))
     );
     return;
   }
