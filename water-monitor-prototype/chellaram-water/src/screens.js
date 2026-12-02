@@ -473,6 +473,10 @@ export function More({ d, a }) {
           <Text style={S.small}>Address</Text>
           <Text style={[S.body, { fontSize: 14, color: C.n700 }]}>{HOSPITAL.address}</Text>
         </View>
+        <View style={[S.rowLine, { paddingVertical: 14, gap: 4 }]}>
+          <Text style={S.small}>Phone</Text>
+          {HOSPITAL.phones.map(p => <Text key={p} style={[S.body, { fontSize: 14, color: C.n700 }]}>{p}</Text>)}
+        </View>
       </View>
       <View style={{ gap: 6 }}>
         <Text style={S.h4}>Push notifications</Text>

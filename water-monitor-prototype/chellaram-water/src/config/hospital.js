@@ -5,6 +5,6 @@ export const HOSPITAL = {
   tagline: 'Diabetes Care & Multispeciality',
   address: '1st Floor, Lalani Quantum, Pune-Bangalore Highway NH4, opposite Calsoft building, Bavdhan Budruk, Pune - 411021',
   city: 'Pune',
-  // Two numbers appear on the hospital site (contact page vs homepage header); confirm which to show.
-  phone: '+91-7969379777',
+  // Both numbers are published on the hospital site (contact page and homepage header).
+  phones: ['+91-7969379777', '020-66839777'],
 };
