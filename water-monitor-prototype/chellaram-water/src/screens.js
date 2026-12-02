@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, Pressable, TextInput, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, Pressable, TextInput, ScrollView, KeyboardAvoidingView, Platform, Image } from 'react-native';
+import { HOSPITAL } from './config/hospital';
 import { C, F } from './theme';
 import { S, Blueprint, Btn, Icon, Tag, Toggle, TankGauge, LineChart, Axis, Seg, DashLine } from './ui';
 
@@ -64,13 +65,12 @@ export function Login({ a, alarm }) {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ flexGrow: 1, padding: 24, paddingTop: 36, gap: 24 }} keyboardShouldPersistTaps="handled">
-        <Blueprint style={{ width: 64, height: 64, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={[S.small, { letterSpacing: 1, textTransform: 'uppercase' }]}>Logo</Text>
-        </Blueprint>
-        <View style={{ gap: 4 }}>
-          <Text style={S.h1}>Chellaram Hospital</Text>
-          <Text style={[S.body, { fontSize: 14, color: C.n700 }]}>Diabetes Care & Multispeciality</Text>
-        </View>
+        <Image
+          source={require('../assets/logo-cdh.png')}
+          style={{ width: '100%', maxWidth: 360, aspectRatio: 2956 / 756 }}
+          resizeMode="contain"
+          accessibilityLabel={`${HOSPITAL.name} - ${HOSPITAL.tagline}`}
+        />
         <View style={{ flexDirection: 'row', borderTopWidth: 1, borderBottomWidth: 1, borderColor: C.divider }}>
           {[['04', 'Tanks'], ['09', 'Meters'], ['03', 'Pumps'], ['24/7', 'Live']].map(([n, l], i) => (
             <View key={l} style={{ flex: 1, paddingVertical: 12, paddingLeft: i ? 12 : 0, borderLeftWidth: i ? 1 : 0, borderColor: C.divider }}>
@@ -467,7 +467,11 @@ export function More({ d, a }) {
         </Pressable>
         <View style={[S.rowLine, S.between, { paddingVertical: 14 }]}>
           <Text style={S.body}>Hospital</Text>
-          <Text style={[S.body, { fontSize: 14, color: C.n700 }]}>Chellaram Hospital, Pune</Text>
+          <Text style={[S.body, { fontSize: 14, color: C.n700 }]}>{HOSPITAL.name}, {HOSPITAL.city}</Text>
+        </View>
+        <View style={[S.rowLine, { paddingVertical: 14, gap: 4 }]}>
+          <Text style={S.small}>Address</Text>
+          <Text style={[S.body, { fontSize: 14, color: C.n700 }]}>{HOSPITAL.address}</Text>
         </View>
       </View>
       <View style={{ gap: 6 }}>
