@@ -1,0 +1,18 @@
+node_modules/
+.expo/
+dist/
+web-build/
+.env
+.env.*
+!.env.example
+*.zip
+*.log
+.DS_Store
+
+# AI assistant files (local only)
+CLAUDE.md
+AGENTS.md
+PROGRESS.md
+HANDOFF.md
+.claude/
+.cursor/
