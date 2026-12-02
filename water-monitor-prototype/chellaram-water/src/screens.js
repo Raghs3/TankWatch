@@ -67,7 +67,7 @@ export function Login({ a, alarm }) {
       <ScrollView contentContainerStyle={{ flexGrow: 1, padding: 24, paddingTop: 36, gap: 24 }} keyboardShouldPersistTaps="handled">
         <Image
           source={require('../assets/logo-cdh.png')}
-          style={{ width: '100%', maxWidth: 360, aspectRatio: 2956 / 756 }}
+          style={{ width: 300, height: Math.round(300 * 756 / 2956), alignSelf: 'flex-start' }}
           resizeMode="contain"
           accessibilityLabel={`${HOSPITAL.name} - ${HOSPITAL.tagline}`}
         />
@@ -472,6 +472,10 @@ export function More({ d, a }) {
         <View style={[S.rowLine, { paddingVertical: 14, gap: 4 }]}>
           <Text style={S.small}>Address</Text>
           <Text style={[S.body, { fontSize: 14, color: C.n700 }]}>{HOSPITAL.address}</Text>
+        </View>
+        <View style={[S.rowLine, { paddingVertical: 14, gap: 4 }]}>
+          <Text style={S.small}>Phone</Text>
+          {HOSPITAL.phones.map(p => <Text key={p} style={[S.body, { fontSize: 14, color: C.n700 }]}>{p}</Text>)}
         </View>
       </View>
       <View style={{ gap: 6 }}>

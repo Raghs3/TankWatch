@@ -97,7 +97,9 @@ function Main() {
   const iconBtn = { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' };
 
   return (
-    <View style={{ flex: 1, backgroundColor: C.bg, paddingTop: insets.top }}>
+    // On wide screens (desktop browser) keep the phone-sized layout centred instead of stretching it.
+    <View style={{ flex: 1, backgroundColor: C.surface, alignItems: 'center' }}>
+    <View style={{ flex: 1, width: '100%', maxWidth: 480, backgroundColor: C.bg, paddingTop: insets.top }}>
       <StatusBar style="dark" />
       {s.screen === 'login' ? (
         <View style={{ flex: 1, paddingBottom: insets.bottom }}><Login a={act} alarm={alarm} /></View>
@@ -162,6 +164,7 @@ function Main() {
           </View>
         </View>
       </Modal>
+    </View>
     </View>
   );
 }
