@@ -79,7 +79,11 @@ export function Login({ a, alarm }) {
             </View>
           ))}
         </View>
-        <View style={{ flex: 1 }} />
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10, minHeight: 120 }}>
+          <Icon name="tank" size={56} color={C.a700} />
+          <Text style={[S.h1, { fontSize: 34, lineHeight: 36, textAlign: 'center' }]}>Chellaram Aqua</Text>
+          <Text style={[S.body, { fontSize: 14, color: C.n700, textAlign: 'center' }]}>Water tank and flow monitoring</Text>
+        </View>
         <View style={{ gap: 14 }}>
           <Field label="Staff ID" placeholder="e.g. FAC-0142" autoCapitalize="characters" value={uid} onChangeText={t => { setUid(t); setErr(false); }} />
           <Field label="Password" placeholder="••••••••" secureTextEntry value={pwd} onChangeText={t => { setPwd(t); setErr(false); }} onSubmitEditing={submit} />
