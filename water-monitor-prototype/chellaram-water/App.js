@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { View, Text, ScrollView, Pressable, Modal, BackHandler } from 'react-native';
+import { View, Text, ScrollView, Pressable, Modal, BackHandler, Image } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts, Barlow_400Regular, Barlow_500Medium, Barlow_700Bold } from '@expo-google-fonts/barlow';
@@ -106,6 +106,7 @@ function Main() {
           {d.isRoot ? (
             <View style={[S.row, { gap: 10, paddingLeft: 8, paddingRight: 12, paddingVertical: 6 }]}>
               <Pressable onPress={() => act.nav('more', true)} style={iconBtn} accessibilityLabel="Menu"><Icon name="menu" /></Pressable>
+              <Image source={require('./assets/emblem.png')} style={{ width: 18, height: 36 }} resizeMode="contain" accessibilityLabel="Chellaram Hospital logo" />
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: F.head, fontSize: 19, color: C.text }}>Chellaram Hospital</Text>
                 <Text style={S.small}>Water Monitor · {d.clock}</Text>
