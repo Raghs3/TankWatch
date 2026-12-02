@@ -67,7 +67,7 @@ export function Login({ a, alarm }) {
       <ScrollView contentContainerStyle={{ flexGrow: 1, padding: 24, paddingTop: 36, gap: 24 }} keyboardShouldPersistTaps="handled">
         <Image
           source={require('../assets/logo-cdh.png')}
-          style={{ width: '100%', maxWidth: 360, aspectRatio: 2956 / 756 }}
+          style={{ width: 300, height: Math.round(300 * 756 / 2956), alignSelf: 'flex-start' }}
           resizeMode="contain"
           accessibilityLabel={`${HOSPITAL.name} - ${HOSPITAL.tagline}`}
         />
